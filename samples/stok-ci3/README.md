@@ -3,7 +3,7 @@
 Sumber lama untuk latihan migrasi **CI3 → CI4**.
 Fungsinya sama dengan `StokVB` (VB desktop) dan `StokASP` (ASP.NET WebForms), jadi bisa dibandingkan satu per satu.
 
-- CodeIgniter **3.1.13** (folder `system/` disalin dari proyek `engineering`), PHP 7.4 atau 8.1
+- CodeIgniter **3.1.13** (folder `system/` disalin dari proyek `engineering`), PHP 7.4 sampai 8.5 (diuji di 8.2, 8.4, 8.5; notice *deprecated* PHP 8.2+ disembunyikan di `index.php`)
 - MySQL/MariaDB, database `stokvb_ci3`
 - Fitur: login (bcrypt, 2 role), CRUD produk, cari, validasi, CSRF, hapus hanya admin (dicek di server)
 

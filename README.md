@@ -6,7 +6,7 @@ Ketiga aplikasi punya fungsi yang sama: login (2 role), CRUD produk, pencarian, 
 
 | Sampel | Teknologi lama | Folder | DB sumber | Butuh |
 |---|---|---|---|---|
-| CI3 | CodeIgniter 3.1.13 | `samples/stok-ci3` | `stokvb_ci3` | Laragon (PHP 7.4/8.1+, MySQL) |
+| CI3 | CodeIgniter 3.1.13 | `samples/stok-ci3` | `stokvb_ci3` | Laragon (PHP 7.4 sampai 8.5, MySQL) |
 | ASP.NET | WebForms VB.NET, .NET 4.8 | `samples/stok-aspnet` | `stokvb_asp` | Windows + IIS Express |
 | VB Desktop | WinForms VB.NET, .NET 9 | `samples/stok-vb` | `stokvb_desktop` | Windows + .NET 9 SDK |
 

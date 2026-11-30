@@ -66,7 +66,9 @@
 switch (ENVIRONMENT)
 {
 	case 'development':
-		error_reporting(-1);
+		// CI3 3.1.x dibuat untuk PHP <= 8.1. Di PHP 8.2+ ia memicu notice "deprecated"
+		// (dynamic property, dll.) yang hanya peringatan; disembunyikan agar halaman bersih.
+		error_reporting(E_ALL & ~E_DEPRECATED);
 		ini_set('display_errors', 1);
 	break;
 
