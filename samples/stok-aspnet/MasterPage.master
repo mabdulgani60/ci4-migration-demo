@@ -1,0 +1,24 @@
+<%@ Master Language="VB" AutoEventWireup="true" CodeFile="MasterPage.master.vb" Inherits="MasterPage" %>
+<!DOCTYPE html>
+<html lang="id">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StokASP - Data Produk</title>
+    <link href="Site.css" rel="stylesheet" />
+</head>
+<body>
+<form id="form1" runat="server">
+    <header>
+        <strong>StokASP</strong>
+        <span>
+            <asp:Label ID="lblUser" runat="server" />
+            <asp:LinkButton ID="btnLogout" runat="server" CssClass="btn alt" OnClick="btnLogout_Click" CausesValidation="false">Keluar</asp:LinkButton>
+        </span>
+    </header>
+    <main>
+        <asp:ContentPlaceHolder ID="body" runat="server" />
+    </main>
+</form>
+</body>
+</html>

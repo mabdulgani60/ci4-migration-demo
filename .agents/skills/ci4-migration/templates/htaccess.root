@@ -1,0 +1,39 @@
+# Konfigurasi Apache untuk paket deploy CodeIgniter 4 (isi public/ diratakan ke root paket).
+# Tidak memakai redirect 301 trailing-slash/www bawaan CI4 agar request POST tidak berubah menjadi GET.
+
+Options -Indexes
+ServerSignature Off
+
+# Environment production (file .env tidak masuk paket deploy; buat .env langsung di server)
+SetEnv CI_ENVIRONMENT production
+
+# Blokir berkas sensitif yang ikut berada di root karena public/ diratakan
+<FilesMatch "(?i)^env$|^composer\.(json|lock)$|^spark$|^preload\.php$|^phpunit.*|^LICENSE$|^README\.md$|^ARCHITECTURE\.md$|^MIGRASI_CI4\.md$|\.(sql|md|log|ini|sh|bat|yml|yaml|dist)$">
+	<IfModule authz_core_module>
+		Require all denied
+	</IfModule>
+	<IfModule !authz_core_module>
+		Deny from all
+	</IfModule>
+</FilesMatch>
+
+# Blokir file dan folder tersembunyi (.env, .git, .gitignore, dll.) kecuali .well-known
+RedirectMatch 404 /\.(?!well-known)
+
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	DirectoryIndex index.php
+
+	RewriteCond $1 !^(index\.php|resources|robots\.txt)
+	RewriteCond %{REQUEST_FILENAME} !-f
+	RewriteCond %{REQUEST_FILENAME} !-d
+	RewriteRule ^(.*)$ index.php/$1 [L,QSA]
+
+	# Teruskan header Authorization ke PHP
+	RewriteCond %{HTTP:Authorization} .
+	RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+	ErrorDocument 404 index.php
+</IfModule>

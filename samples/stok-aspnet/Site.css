@@ -1,0 +1,17 @@
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f4f5f7;color:#222}
+header{background:#2b3a55;color:#fff;padding:10px 20px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#fff}
+main{max-width:900px;margin:20px auto;padding:0 16px}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{padding:8px 10px;border-bottom:1px solid #e3e5e8;text-align:left}
+th{background:#eef0f3}.r{text-align:right}
+.btn{display:inline-block;padding:6px 12px;border:1px solid #2b3a55;background:#2b3a55;color:#fff;border-radius:3px;text-decoration:none;cursor:pointer;font-size:14px}
+.btn.alt{background:#fff;color:#2b3a55}.btn.del{background:#b3261e;border-color:#b3261e;color:#fff}
+.alert{padding:8px 12px;margin-bottom:12px;border-radius:3px}
+.ok{background:#e3f4e5;color:#1b5e20}.err{background:#fde7e7;color:#8c1d18}
+label{display:block;margin-top:10px}
+input[type=text],input[type=password]{width:100%;padding:6px;box-sizing:border-box}
+.card{background:#fff;padding:16px 20px;border-radius:4px}
+.bar{display:flex;gap:8px;margin-bottom:12px;align-items:center}
+.bar input[type=text]{max-width:300px}
+.login{max-width:320px;margin:10vh auto 0;box-shadow:0 1px 4px #0002}

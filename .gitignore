@@ -1,0 +1,10 @@
+# Hasil kerja peserta (proyek CI4 yang dibuat agen) tidak ikut di-commit
+hasil/*
+!hasil/.gitkeep
+
+# Rahasia dan sampah umum
+.env
+*.log
+.DS_Store
+Thumbs.db
+node_modules/
