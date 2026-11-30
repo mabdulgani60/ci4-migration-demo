@@ -59,4 +59,7 @@ Gunakan skill ci4-migration untuk Stage 0 proyek migrasi berikut:
 - DB_SHARED_RO : db_referensi_bersama (read-only, kosongkan jika tidak ada)
 - URL_LAMA     : http://localhost:xxxx (atau "desktop" jika VB6/WinForms)
 - URL_CI4      : http://localhost/NamaAppLama-ci4/public
+- MODE_DEMO    : ya (opsional; tampilkan browser Playwright saat uji, untuk presentasi)
 ```
+
+`MODE_DEMO: ya` membuat agen membuka browser yang terlihat, menguji aplikasi lama lalu CI4 secara berurutan, dan menarasikan tiap skenario. Tanpa baris itu, uji berjalan *headless* (lebih cepat). Pasang browser sekali: `npx playwright install chromium`.
