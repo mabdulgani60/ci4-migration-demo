@@ -10,7 +10,7 @@ Fungsinya sama dengan `StokVB` (VB desktop) dan `StokCI3` (CodeIgniter 3).
 ## Menjalankan
 
 ```bash
-mysql -uroot < database/schema.sql
+mysql -uroot -e "source database/schema.sql"
 ```
 
 Lalu klik dua kali `run-iisexpress.bat` dan buka `http://localhost:8092`.

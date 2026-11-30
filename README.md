@@ -32,13 +32,21 @@ Di Antigravity, **buka folder `ci4-migration-demo` sebagai workspace** (root-nya
 
 ## Langkah 2: Siapkan database sumber
 
-Jalankan di terminal Laragon, **dari root repo**. Pilih sampel yang akan dicoba:
+Pastikan **MySQL di Laragon sudah Start**. Buka **Terminal Laragon** (menu Laragon → Terminal), karena di situ perintah `mysql` sudah dikenali. Lalu pindah ke **root repo** dan jalankan perintah untuk sampel yang akan dicoba (salin per baris, tanpa tambahan teks lain):
 
-```bash
-mysql -uroot < samples/stok-ci3/database/schema.sql      # membuat stokvb_ci3
-mysql -uroot < samples/stok-aspnet/database/schema.sql   # membuat stokvb_asp
-mysql -uroot < samples/stok-vb/database/schema.sql       # membuat stokvb_desktop
+```text
+mysql -uroot -e "source samples/stok-ci3/database/schema.sql"
+mysql -uroot -e "source samples/stok-aspnet/database/schema.sql"
+mysql -uroot -e "source samples/stok-vb/database/schema.sql"
 ```
+
+Hasilnya: database `stokvb_ci3`, `stokvb_asp`, dan `stokvb_desktop`. Cek dengan `mysql -uroot -e "show databases"`.
+
+> **Kalau error:**
+> - *`The '<' operator is reserved`* → Anda memakai PowerShell. Jangan pakai `mysql -uroot < file.sql`. Pakai bentuk `-e "source ..."` di atas.
+> - *`mysql is not recognized`* → Anda bukan di Terminal Laragon. Buka Terminal Laragon, atau panggil dengan path lengkap, mis. `D:\laragon\bin\mysql\<versi-mariadb>\bin\mysql.exe`.
+> - *Muncul daftar bantuan `Usage: mysql [OPTIONS]`* → ada teks tambahan (mis. `# komentar`) ikut tersalin di akhir perintah. Hapus teks itu.
+> - *`Can't connect to MySQL server`* → MySQL Laragon belum Start.
 
 Database ini berperan sebagai **`DB_ORIGINAL`** (dibekukan, jangan diubah). Pada Stage 0 agen membuat dua salinannya: `DB_LAMA` (dipakai aplikasi lama saat uji) dan `DB_CI4` (dipakai aplikasi baru).
 

@@ -8,9 +8,16 @@ Aplikasi kecil sebagai **sumber lama** untuk latihan migrasi VB desktop → Code
 
 ## Menjalankan
 
-```bash
-mysql -uroot < database/schema.sql      # buat DB + data contoh
-dotnet run                               # atau buka StokVB.vbproj di Visual Studio
+Buat database dan data contoh (jalankan di Terminal Laragon, dari folder ini):
+
+```text
+mysql -uroot -e "source database/schema.sql"
+```
+
+Lalu jalankan aplikasinya, atau buka `StokVB.vbproj` di Visual Studio:
+
+```text
+dotnet run
 ```
 
 Akun contoh (hanya untuk demo): `admin / admin123` (boleh hapus), `staff / staff123` (tidak boleh hapus).

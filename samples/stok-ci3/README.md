@@ -10,7 +10,7 @@ Fungsinya sama dengan `StokVB` (VB desktop) dan `StokASP` (ASP.NET WebForms), ja
 ## Menjalankan
 
 ```bash
-mysql -uroot < database/schema.sql
+mysql -uroot -e "source database/schema.sql"
 ```
 
 Lalu buka lewat Laragon (reload Apache agar `http://stokci3.test` terbentuk), atau tanpa Apache:
