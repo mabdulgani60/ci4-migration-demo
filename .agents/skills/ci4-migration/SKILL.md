@@ -40,6 +40,17 @@ Baca file sesuai konteks agar hemat konteks dan aturan tidak bercampur:
 - **Bukti `file:baris`.** Setiap klaim tentang kode lama atau baru wajib menyertakan `file:baris`.
 - **Aturan berhenti:** bila ada perilaku ambigu, dependensi desktop/eksternal, atau bug bawaan yang berdampak ke pengguna, tulis butir bernomor (**Konteks `file:baris` → Opsi & Rekomendasi Default → Cara Menjawab**) lalu **BERHENTI**.
 
+### Mode Demo *(opsional, aktif bila prompt memuat `MODE_DEMO: ya`)*
+
+Dipakai saat presentasi agar penonton melihat sendiri agen menguji aplikasi. Tanpa `MODE_DEMO: ya`, uji browser tetap berjalan *headless*. Berlaku untuk semua uji Playwright di Stage 1 dan ulangannya di Stage 2. Pagar keamanan (§3) tidak berubah.
+
+1. **Browser harus terlihat (*headed*), jangan *headless*.** Skrip: `chromium.launch({ headless: false, slowMo: 400 })`, atau `npx playwright test --headed`. Viewport minimal 1280×720.
+2. **Berurutan, tidak paralel.** `workers: 1`. Uji aplikasi **LAMA** dulu sampai selesai, baru **CI4**, jangan bersamaan. Beri jeda 1–2 detik di akhir tiap skenario.
+3. **Narasikan di chat.** Sebelum tiap skenario, tulis satu kalimat: aplikasi mana yang diuji (LAMA atau CI4) dan apa yang akan dicek. Sesudahnya, laporkan hasil dan delta tabel DB-nya.
+4. **Batasi cakupan demo** ke satu modul (mis. Login + CRUD Produk) kecuali diminta lain. Data uji tetap berawalan `UJI-` dan hanya menulis ke `DB_LAMA` / `DB_CI4`.
+5. **Prasyarat browser.** Bila Playwright atau Chromium belum ada: `npx playwright install chromium`. Bila tetap gagal membuka jendela browser, **BERHENTI** dan tanyakan, jangan diam-diam pindah ke *headless*.
+6. Jika Antigravity menyediakan browser agent bawaan yang jendelanya terlihat, boleh dipakai untuk pengecekan interaktif. Uji parity yang dihitung tetap lewat skrip Playwright agar bisa diulang.
+
 ## 4. Alur 4 Tahap (`Stage 0` → `Stage 3`)
 
 ### Stage 0 — Baseline & Behavior Contract *(Tanpa Kode CI4)*

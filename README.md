@@ -17,6 +17,10 @@ Ketiga aplikasi punya fungsi yang sama: login (2 role), CRUD produk, pencarian, 
 - [Antigravity](https://antigravity.google/) terpasang dan sudah login dengan akun Google.
 - [Laragon](https://laragon.org/) dengan **PHP 8.2+ (disarankan 8.4)** dan **MySQL/MariaDB** aktif.
 - [Composer](https://getcomposer.org/) dan [Node.js](https://nodejs.org/) (untuk uji Playwright di Stage 1).
+- **Browser Playwright**, supaya jendela browser bisa tampil saat demo. Pasang **sebelum acara** (unduhan ±150 MB):
+  ```text
+  npx playwright install chromium
+  ```
 - Untuk ASP.NET: IIS Express. Untuk VB Desktop: [.NET 9 SDK](https://dotnet.microsoft.com/download).
 
 ## Langkah 1: Ambil repo dan buka sebagai workspace
@@ -69,6 +73,7 @@ Gunakan skill ci4-migration untuk Stage 0 proyek migrasi berikut:
 - DB_SHARED_RO : (tidak ada)
 - URL_LAMA     : http://127.0.0.1:8091
 - URL_CI4      : http://127.0.0.1:8101
+- MODE_DEMO    : ya (browser Playwright ditampilkan saat uji)
 Catatan: aplikasi lama memakai env STOKCI3_DB_NAME untuk memilih database; jalankan terhadap DB_LAMA.
 ```
 
@@ -85,6 +90,7 @@ Gunakan skill ci4-migration untuk Stage 0 proyek migrasi berikut:
 - DB_SHARED_RO : (tidak ada)
 - URL_LAMA     : http://localhost:8092
 - URL_CI4      : http://127.0.0.1:8102
+- MODE_DEMO    : ya (browser Playwright ditampilkan saat uji)
 Catatan: aplikasi lama memakai env STOKASP_CONN untuk memilih database; jalankan terhadap DB_LAMA.
 ```
 
@@ -101,10 +107,19 @@ Gunakan skill ci4-migration untuk Stage 0 proyek migrasi berikut:
 - DB_SHARED_RO : (tidak ada)
 - URL_LAMA     : desktop
 - URL_CI4      : http://127.0.0.1:8103
+- MODE_DEMO    : ya (browser Playwright ditampilkan saat uji)
 Catatan: aplikasi lama memakai env STOKVB_CONN untuk memilih database; jalankan terhadap DB_LAMA.
 ```
 
 **Stage 0 tidak menulis kode CI4.** Agen hanya membuat baseline database dan *Behavior Contract*, lalu **berhenti dan menunggu persetujuan Anda**. Baca hasilnya, jawab butir pertanyaannya, baru lanjut ke Stage 1.
+
+**Lanjut ke Stage 1 (agen menguji dengan browser yang terlihat).** Setelah menyetujui hasil Stage 0, kirim:
+
+```text
+Lanjut ke Stage 1, hanya modul Login dan Produk. MODE_DEMO tetap ya: tampilkan browser, jalankan pelan-pelan, dan jelaskan tiap skenario sebelum dijalankan.
+```
+
+Selama `MODE_DEMO: ya`, agen membuka jendela Chromium, menguji aplikasi lama lalu CI4 secara berurutan, dan menarasikan tiap langkah di chat. Hapus baris `MODE_DEMO` dari prompt bila ingin uji berjalan di latar belakang (lebih cepat).
 
 Port di atas hanya usulan. Ganti bila bentrok dengan aplikasi lain di komputer Anda.
 
